@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "trending_jobs",
+  "info": {
+    "singularName": "trending-job",
+    "pluralName": "trending-jobs",
+    "displayName": "trendingJob",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "jobsName": {
+      "type": "string"
+    },
+    "jobsLocation": {
+      "type": "string"
+    },
+    "jobsPrice": {
+      "type": "string"
+    },
+    "urlSlug": {
+      "type": "string"
+    },
+    "content": {
+      "type": "richtext"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "candidates": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::candidate.candidate",
+      "inversedBy": "trending_jobs"
+    },
+    "url": {
+      "type": "string"
+    },
+    "skills": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::skill.skill",
+      "inversedBy": "trending_jobs"
+    }
+  }
+}

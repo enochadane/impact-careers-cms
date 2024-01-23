@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "web_articles",
+  "info": {
+    "singularName": "web-article",
+    "pluralName": "web-articles",
+    "displayName": "WebArticle"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "shortDescription": {
+      "type": "string"
+    },
+    "interview_preps": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::interview-prep.interview-prep",
+      "mappedBy": "web_articles"
+    },
+    "link": {
+      "type": "string",
+      "required": true
+    },
+    "training_resources": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::training-resource.training-resource",
+      "mappedBy": "web_articles"
+    },
+    "skills": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::skill.skill",
+      "inversedBy": "web_articles"
+    }
+  }
+}
